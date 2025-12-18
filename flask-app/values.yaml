@@ -1,0 +1,74 @@
+# Number of replicas for the Deployment
+replicaCount: 2
+
+# Docker image configuration
+image:
+  repository: zahidbilal/flask-todo-app
+  tag: "v1"
+  pullPolicy: IfNotPresent
+
+# Port your Flask app listens on inside the container
+containerPort: 5000
+
+# Kubernetes Pod annotations and labels
+podAnnotations: {}
+podLabels: {}
+
+# Security contexts
+podSecurityContext: {}
+securityContext: {}
+
+# ServiceAccount configuration
+serviceAccount:
+  create: true       # Helm will create a ServiceAccount
+  name: ""           # If empty, defaults to fullname of chart
+  automount: true
+  annotations: {}
+
+# Service configuration
+service:
+  type: NodePort       # NodePort to access app externally
+  port: 80             # Service port
+  targetPort: 5000     # Container port
+  nodePort: 30007      # Optional fixed NodePort
+
+# Ingress (disabled for now)
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+# Optional HTTPRoute (gateway API)
+httpRoute:
+  enabled: false
+  annotations: {}
+  parentRefs:
+    - name: gateway
+      sectionName: http
+  hostnames:
+    - chart-example.local
+  rules: []
+
+# Optional resources (CPU/memory)
+resources: {}
+
+# Liveness and readiness probes (disabled for kind)
+livenessProbe:
+  enabled: false
+
+readinessProbe:
+  enabled: false
+
+# Optional nodeSelector, affinity, tolerations (empty by default)
+nodeSelector: {}
+affinity: {}
+tolerations: {}
+volumes: {}
+volumeMounts: {}
+
